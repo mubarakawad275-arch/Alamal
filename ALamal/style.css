@@ -1,0 +1,267 @@
+
+* {
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+scroll-padding-top: 90px;
+}
+
+body {
+font-family: 'Cairo', sans-serif;
+overflow-x: hidden;
+}
+
+button, a {
+-webkit-tap-highlight-color: transparent;
+}
+
+.container-main {
+width: min(1200px, calc(100% - 40px));
+margin-inline: auto;
+}
+
+/* Header */
+
+.header {
+transition: .3s ease;
+}
+
+.header.scrolled {
+box-shadow: 0 5px 25px rgba(15, 45, 70, .08);
+background: rgba(255,255,255,.96);
+}
+
+/* Hero */
+
+.hero {
+position: relative;
+min-height: 680px;
+background: #eff6fa;
+overflow: hidden;
+}
+
+.hero-image {
+position: absolute;
+inset: 0;
+background-image:
+linear-gradient(
+270deg,
+rgba(245,250,253,.98) 0%,
+rgba(245,250,253,.95) 38%,
+rgba(245,250,253,.35) 75%,
+rgba(245,250,253,.05) 100%
+),
+url('https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=2000&q=90');
+
+background-position: center;
+background-size: cover;
+}
+
+.hero-content {
+position: relative;
+z-index: 2;
+}
+
+.hero-badge {
+background: #e0f3f5;
+color: #087eaa;
+}
+
+.hero-title {
+letter-spacing: -.7px;
+line-height: 1.5;
+}
+
+.hero-title span {
+color: #087eaa;
+}
+
+.hero-action {
+transition: .3s ease;
+}
+
+.hero-action:hover {
+transform: translateY(-4px);
+}
+
+.hero-info {
+backdrop-filter: blur(15px);
+background: rgba(255,255,255,.93);
+box-shadow: 0 15px 45px rgba(20,50,70,.12);
+}
+
+/* General */
+
+.section-label {
+display: inline-flex;
+align-items: center;
+gap: 9px;
+padding: 8px 17px;
+border-radius: 30px;
+background: #e8f5fa;
+color: #087eaa;
+font-size: 13px;
+font-weight: 700;
+}
+
+.section-title {
+font-weight: 800;
+line-height: 1.5;
+color: #163047;
+}
+
+.section-description {
+color: #758493;
+line-height: 2.1;
+}
+
+/* Cards */
+
+.department-card {
+position: relative;
+overflow: hidden;
+background: white;
+border: 1px solid #edf1f4;
+border-radius: 18px;
+transition: .35s ease;
+}
+
+.department-card:hover {
+transform: translateY(-8px);
+border-color: #d3eaf1;
+box-shadow: 0 20px 45px rgba(20,70,100,.09);
+}
+
+.department-icon {
+width: 64px;
+height: 64px;
+border-radius: 17px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 25px;
+transition: .3s ease;
+}
+
+.department-card:hover .department-icon {
+transform: scale(1.08) rotate(-5deg);
+}
+
+.doctor-card {
+overflow: hidden;
+background: white;
+border-radius: 20px;
+border: 1px solid #edf1f4;
+transition: .35s ease;
+}
+
+.doctor-card:hover {
+transform: translateY(-7px);
+box-shadow: 0 20px 40px rgba(20,70,100,.1);
+}
+
+.doctor-image {
+width: 100%;
+height: 290px;
+object-fit: cover;
+object-position: top center;
+transition: .5s ease;
+}
+
+.doctor-card:hover .doctor-image {
+transform: scale(1.04);
+}
+
+.doctor-image-wrap {
+overflow: hidden;
+position: relative;
+}
+
+/* About */
+
+.about-image {
+border-radius: 25px;
+object-fit: cover;
+width: 100%;
+height: 490px;
+}
+
+.about-floating {
+position: absolute;
+bottom: -20px;
+right: -15px;
+}
+
+/* CTA */
+
+.appointment-section {
+background:
+radial-gradient(circle at 10% 10%, rgba(17,168,155,.15), transparent 35%),
+#163047;
+}
+
+/* Scroll animation */
+
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.active {
+opacity: 1;
+transform: translateY(0);
+}
+
+.delay-1 { transition-delay: .1s; }
+.delay-2 { transition-delay: .2s; }
+.delay-3 { transition-delay: .3s; }
+
+/* Responsive */
+
+@media(max-width:768px) {
+
+.hero {
+min-height: 690px;
+}
+
+.hero-image {
+background-image:
+linear-gradient(
+270deg,
+rgba(245,250,253,.96),
+rgba(245,250,253,.83)
+),
+url('https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1200&q=85');
+
+background-position: center;
+}
+
+.hero-title {
+font-size: 37px;
+}
+
+.about-floating {
+right: 10px;
+bottom: -25px;
+}
+
+.about-image {
+height: 370px;
+}
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+*, *::before, *::after {
+animation-duration: .01ms !important;
+transition-duration: .01ms !important;
+}
+.reveal {
+opacity: 1;
+transform: none;
+}
+}
